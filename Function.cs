@@ -21,13 +21,13 @@ public class Function
     private const int expiryMin = 2;
     private const string toMail = "amangaur26515@gmail.com";
     private const string fromMail = "amangaur6515@gmail.com";
-    private const string bucketName = "aman-test";
+    private const string bucketName = "aman-test-6515";
 
     public Function()
     {
-        // Ensure the correct version of the AWS SDK is being used
-        _s3client = new AmazonS3Client();
-        _sesClient = new AmazonSimpleEmailServiceClient();
+        var region = Amazon.RegionEndpoint.USEast1;
+        _s3client = new AmazonS3Client(region);
+        _sesClient = new AmazonSimpleEmailServiceClient(region);
     }
 
     /// <summary>
@@ -42,9 +42,13 @@ public class Function
        foreach(var record in s3Event.Records)
         {
             var objectKey = record.S3.Object.Key;
+            context.Logger.Log("Received objectkey",objectKey);
             //generate presigned url
             var presignedUrl = GeneratePresignedUrl(objectKey);
+            context.Logger.Log("presigned url:", presignedUrl);
+            context.Logger.Log("sending mail");
             await SendEmailAsync(objectKey,presignedUrl);
+            context.Logger.Log("mail sent");
         }
     }
     private string GeneratePresignedUrl(string objectKey)
@@ -90,7 +94,7 @@ public class Function
                 }
             }
         };
-
+        
         await _sesClient.SendEmailAsync(sendRequest);
     }
 }

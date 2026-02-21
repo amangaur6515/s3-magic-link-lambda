@@ -6,11 +6,21 @@
     "All the command line options for the Lambda command can be specified in this file."
   ],
   "profile": "amangaur",
-  "region": "ap-south-1",
+  "region": "us-east-1",
   "configuration": "Release",
   "function-architecture": "x86_64",
   "function-runtime": "dotnet8",
   "function-memory-size": 512,
   "function-timeout": 30,
-  "function-handler": "s3-magic-link-lambda::s3_magic_link_lambda.Function::FunctionHandler"
+  "function-handler": "s3-magic-link-lambda::s3_magic_link_lambda.Function::FunctionHandler",
+  "framework": "net8.0",
+  "function-name": "s3-magic-link-lambda",
+  "package-type": "Zip",
+  "function-role": "arn:aws:iam::416761465546:role/service-role/s3-magic-link-lambda-role-9o3liohf",
+  "function-subnets": "",
+  "function-security-groups": "",
+  "tracing-mode": "PassThrough",
+  "environment-variables": "",
+  "image-tag": "",
+  "function-description": ""
 }
